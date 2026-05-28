@@ -8,4 +8,5 @@ public sealed record OllamaOptions
     public string? EmbedModel { get; init; }
     public string? ChatModel { get; init; }
     public string? VisionModel { get; init; }
+    public decimal Temperature { get; init; }
 }
