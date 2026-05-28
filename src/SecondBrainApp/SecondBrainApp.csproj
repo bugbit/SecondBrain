@@ -9,6 +9,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\SecondBrain.Application\SecondBrain.Application.csproj" />
       <ProjectReference Include="..\SecondBrain.Common\SecondBrain.Common.csproj" />
     </ItemGroup>
 

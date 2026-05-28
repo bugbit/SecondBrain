@@ -4,7 +4,7 @@ using SecondBrain.Common.Options;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.Configure<RagOptions>(builder.Configuration.GetSection(RagOptions.SECTIONKEY));
+builder.Services.Configure<OllamaOptions>(builder.Configuration.GetSection(OllamaOptions.SECTIONKEY));
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
