@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.Configure<OllamaOptions>(builder.Configuration.GetSection(OllamaOptions.SECTIONKEY));
+builder.Services.Configure<RagOptions>(builder.Configuration.GetSection(RagOptions.SECTIONKEY));
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -18,7 +19,13 @@ var serializedOllamaOptions = JsonSerializer.Serialize(ollamaOptions, new JsonSe
 {
     WriteIndented = true
 });
+var ragOptions = app.Services.GetRequiredService<IOptions<RagOptions>>().Value;
+var serializedRagOptions = JsonSerializer.Serialize(ragOptions, new JsonSerializerOptions
+{
+    WriteIndented = true
+});
 app.Logger.LogInformation("Ollama settings loaded: {OllamaOptions}", serializedOllamaOptions);
+app.Logger.LogInformation("Rag settings loaded: {RagOptions}", serializedRagOptions);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
