@@ -8,4 +8,8 @@
         <UserSecretsId>72398876-cffb-4f7a-b7eb-bc20b3536627</UserSecretsId>
     </PropertyGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\SecondBrain.Common\SecondBrain.Common.csproj" />
+    </ItemGroup>
+
 </Project>

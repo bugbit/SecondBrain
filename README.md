@@ -176,7 +176,6 @@ La respuesta se muestra al usuario con referencias al contexto usado
 - **Markdown**
 - **RAG**
 - **Embeddings**
-- **Clean Architecture**
 
 ---
 
