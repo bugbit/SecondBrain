@@ -1,309 +1,95 @@
 # SecondBrain RAG
 
-**SecondBrain RAG** es una aplicación web desarrollada con **Blazor**, **.NET**, **Ollama** y técnicas de **RAG** (*Retrieval-Augmented Generation*) cuyo objetivo es funcionar como un segundo cerebro personal: un sistema para capturar, organizar, consultar y convertir conocimiento propio en una wiki viva asistida por IA.
-
-El proyecto nace como Trabajo de Fin de Máster en desarrollo con Inteligencia Artificial y combina una interfaz web moderna, modelos locales de lenguaje, embeddings, búsqueda semántica y organización estructurada del conocimiento.
+SecondBrain RAG es una aplicación web desarrollada como Trabajo de Fin de Máster para construir un **segundo cerebro personal** usando **IA local**, **embeddings** y **RAG (Retrieval-Augmented Generation)**. Su objetivo es permitir que una persona capture conocimiento (notas, documentos, páginas wiki), lo organice y luego lo consulte mediante búsqueda semántica y chat contextual sin depender de servicios cloud externos.
 
 ---
 
-## Objetivo del proyecto
+## 1) Descripción general
 
-El objetivo principal es construir una aplicación que permita al usuario:
+SecondBrain RAG combina tres ideas en un único sistema:
 
-- Guardar notas, ideas, documentos, fragmentos técnicos y conocimiento personal.
-- Organizar la información en categorías, etiquetas y páginas tipo wiki.
-- Generar embeddings de los contenidos almacenados.
-- Realizar búsquedas semánticas sobre el conocimiento propio.
-- Consultar un asistente conversacional local basado en Ollama.
-- Obtener respuestas fundamentadas en los documentos recuperados mediante RAG.
-- Convertir información desordenada en una base de conocimiento estructurada.
+- **Gestor de conocimiento personal** para almacenar y organizar información.
+- **Wiki viva** para estructurar contenido reutilizable en el tiempo.
+- **Asistente IA local con RAG** para responder preguntas usando contexto recuperado desde la base de conocimiento del usuario.
 
----
+### Propósito del proyecto
 
-## Idea principal
+- Transformar información dispersa en conocimiento estructurado.
+- Mejorar la capacidad de consulta y reutilización de notas/documentación.
+- Mantener privacidad al priorizar modelos locales (Ollama).
+- Demostrar una arquitectura mantenible y testeable en .NET/Blazor.
 
-El sistema actúa como una combinación de:
-
-- **Gestor de conocimiento personal**
-- **Wiki inteligente**
-- **Chatbot local con memoria documental**
-- **Buscador semántico**
-- **Asistente para aprendizaje y documentación técnica**
-
-La aplicación no pretende ser solo un chat con IA, sino una herramienta para transformar información dispersa en conocimiento reutilizable.
-
----
-
-## Funcionalidades principales
-
-### Gestión de conocimiento
-
-- Crear, editar y eliminar notas.
-- Clasificar contenido por categorías.
-- Añadir etiquetas.
-- Crear páginas tipo wiki.
-- Relacionar conceptos entre sí.
-- Mantener una estructura de conocimiento navegable.
-
-### Sistema RAG
-
-- Fragmentación de documentos en chunks.
-- Generación de embeddings.
-- Almacenamiento vectorial.
-- Búsqueda semántica Top-K.
-- Recuperación de contexto relevante.
-- Generación de respuestas usando un LLM local.
-
-### Integración con Ollama
-
-- Uso de modelos locales para generación de texto.
-- Uso de modelos locales para embeddings.
-- Independencia de servicios cloud externos.
-- Mayor privacidad sobre los datos del usuario.
-
-### Wiki asistida por IA
-
-- Generación de borradores de páginas wiki.
-- Resúmenes automáticos.
-- Reorganización de notas.
-- Extracción de conceptos clave.
-- Propuesta de categorías y etiquetas.
-- Conversión de conversaciones o notas sueltas en documentación estructurada.
-
----
-
-## Arquitectura propuesta
-
-El proyecto puede organizarse siguiendo una arquitectura limpia y modular:
+### Flujo funcional RAG (alto nivel)
 
 ```text
-src/
-├── SecondBrain.Web/              # Aplicación Blazor
-├── SecondBrain.Application/      # Casos de uso
-├── SecondBrain.Domain/           # Entidades y reglas de dominio
-├── SecondBrain.Infrastructure/   # Persistencia, Ollama, vector store
-└── SecondBrain.Shared/           # DTOs, contratos compartidos
-
-tests/
-├── SecondBrain.UnitTests/
-└── SecondBrain.IntegrationTests/
-
-docs/
-├── architecture/
-├── rag/
-├── decisions/
-└── use-cases/
+Entrada del usuario
+    ↓
+Normalización de texto
+    ↓
+Generación de embedding
+    ↓
+Búsqueda vectorial Top-K
+    ↓
+Construcción de contexto
+    ↓
+Prompt final
+    ↓
+Respuesta del LLM
+    ↓
+Referencias a fuentes usadas
 ```
 
 ---
 
-## Componentes principales
+## 2) Stack tecnológico
 
-### Blazor Web App
+Tecnologías principales del proyecto:
 
-Interfaz principal del sistema. Permite gestionar notas, navegar por la wiki, consultar el asistente y visualizar resultados de búsqueda.
-
-### Application Layer
-
-Contiene los casos de uso de la aplicación:
-
-- Crear nota.
-- Actualizar nota.
-- Indexar contenido.
-- Buscar información.
-- Preguntar al asistente.
-- Generar página wiki.
-- Reorganizar conocimiento.
-
-### Domain Layer
-
-Define el núcleo del sistema:
-
-- Notas.
-- Documentos.
-- Categorías.
-- Etiquetas.
-- Chunks.
-- Embeddings.
-- Páginas wiki.
-- Conversaciones.
-
-### Infrastructure Layer
-
-Implementa detalles técnicos:
-
-- Base de datos.
-- Repositorios.
-- Cliente Ollama.
-- Servicio de embeddings.
-- Vector store.
-- Lectura de documentos.
-- Persistencia de conversaciones.
-
----
-
-## Flujo RAG
-
-El flujo básico del sistema es el siguiente:
-
-```text
-Usuario pregunta
-      ↓
-Se genera embedding de la pregunta
-      ↓
-Se buscan chunks similares en la base vectorial
-      ↓
-Se seleccionan los resultados Top-K
-      ↓
-Se construye un prompt con el contexto recuperado
-      ↓
-Ollama genera una respuesta
-      ↓
-La respuesta se muestra al usuario con referencias al contexto usado
-```
-
----
-
-## Tecnologías previstas
-
-- **.NET**
-- **Blazor**
+- **.NET** (backend y capa de aplicación)
 - **C#**
-- **Ollama**
+- **Blazor** (UI web)
+- **Ollama** (modelos locales de chat y embeddings)
 - **PostgreSQL**
-- **pgvector**
-- **Docker**
-- **Markdown**
-- **RAG**
-- **Embeddings**
+- **pgvector** (almacenamiento y consulta vectorial)
+- **Docker / Docker Compose** (entorno local reproducible)
+- **Markdown** (documentación y contenidos)
+
+Tecnologías de apoyo habituales:
+
+- Pruebas unitarias e integración en `tests/`
+- Documentación técnica y decisiones (ADR) en `docs/`
 
 ---
 
-## Posible stack local
+## 3) Instalación y ejecución
 
-```text
-Blazor Web App
-      ↓
-Application Services
-      ↓
-Ollama API
-      ↓
-Embedding Model
-      ↓
-PostgreSQL + pgvector
-      ↓
-Vector Search
+> Estas instrucciones están orientadas a una ejecución local en entorno de desarrollo.
+
+### 3.1 Prerrequisitos
+
+Asegúrate de tener instalado:
+
+- **.NET SDK** (versión compatible con la solución)
+- **Docker** y **Docker Compose**
+- **Ollama**
+- (Opcional) Cliente para PostgreSQL (psql, DBeaver, etc.)
+
+### 3.2 Clonar el repositorio
+
+```bash
+git clone <URL_DEL_REPOSITORIO>
+cd SecondBrain
 ```
 
----
+### 3.3 Levantar infraestructura (PostgreSQL + pgvector)
 
-## Ejemplo de casos de uso
+Si existe `docker-compose.yml` en la raíz:
 
-### 1. Guardar una nota técnica
+```bash
+docker compose up -d
+```
 
-El usuario crea una nota sobre un tema aprendido, por ejemplo:
-
-> Cómo usar pgvector con PostgreSQL en una aplicación .NET.
-
-La aplicación guarda la nota, genera embeddings y la deja disponible para búsquedas posteriores.
-
-### 2. Preguntar al asistente
-
-El usuario pregunta:
-
-> ¿Cómo configuré pgvector en Docker?
-
-El sistema busca contenido relacionado en las notas guardadas y genera una respuesta basada en el conocimiento real almacenado.
-
-### 3. Crear una página wiki
-
-A partir de varias notas sueltas sobre un tema, la IA propone una página wiki organizada con:
-
-- Introducción.
-- Conceptos clave.
-- Ejemplos.
-- Enlaces internos.
-- Resumen final.
-
----
-
-## Estructura de datos inicial
-
-Entidades candidatas:
-
-- `KnowledgeItem`
-- `Note`
-- `WikiPage`
-- `Category`
-- `Tag`
-- `DocumentChunk`
-- `Embedding`
-- `Conversation`
-- `Message`
-- `SourceReference`
-
----
-
-## Objetivos académicos
-
-Este proyecto permite demostrar competencias en:
-
-- Desarrollo web moderno con Blazor.
-- Integración de modelos de lenguaje locales.
-- Diseño de sistemas RAG.
-- Uso de bases de datos vectoriales.
-- Arquitectura limpia.
-- Procesamiento de lenguaje natural.
-- Organización automática del conocimiento.
-- Diseño de software mantenible.
-- Documentación técnica de un sistema con IA.
-
----
-
-## Roadmap inicial
-
-### Fase 1: Base del proyecto
-
-- Crear solución .NET.
-- Crear aplicación Blazor.
-- Configurar PostgreSQL con pgvector.
-- Configurar Docker Compose.
-- Crear entidades principales.
-- Crear sistema básico de notas.
-
-### Fase 2: Indexación
-
-- Dividir documentos en chunks.
-- Generar embeddings con Ollama.
-- Guardar vectores en PostgreSQL.
-- Implementar búsqueda semántica.
-
-### Fase 3: Chat RAG
-
-- Crear pantalla de chat.
-- Recuperar contexto relevante.
-- Construir prompts.
-- Generar respuestas con Ollama.
-- Mostrar fuentes utilizadas.
-
-### Fase 4: Wiki inteligente
-
-- Crear páginas wiki.
-- Generar estructura automáticamente.
-- Relacionar notas y conceptos.
-- Proponer categorías y etiquetas.
-
-### Fase 5: Pulido final
-
-- Añadir pruebas.
-- Mejorar experiencia de usuario.
-- Crear documentación técnica.
-- Preparar demo del TFM.
-- Redactar memoria del proyecto.
-
----
-
-## Ejemplo de configuración con Docker
+Ejemplo mínimo esperado para PostgreSQL + pgvector:
 
 ```yaml
 services:
@@ -323,43 +109,119 @@ volumes:
   secondbrain_pgdata:
 ```
 
----
+### 3.4 Configuración de la aplicación
 
-## Ejemplo de prompt RAG
+Configura los valores necesarios (por ejemplo en `appsettings.json`, `appsettings.Development.json` o variables de entorno):
 
-```text
-Eres un asistente especializado en ayudar al usuario a consultar su segundo cerebro.
+```json
+{
+  "Ollama": {
+    "BaseUrl": "http://localhost:11434",
+    "ChatModel": "qwen3",
+    "EmbeddingModel": "mxbai-embed-large"
+  },
+  "Rag": {
+    "ChunkSize": 800,
+    "ChunkOverlap": 120,
+    "TopK": 5,
+    "Temperature": 0.2
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Host=localhost;Port=5432;Database=secondbrain;Username=postgres;Password=postgres"
+  }
+}
+```
 
-Responde únicamente usando el contexto proporcionado.
-Si el contexto no contiene información suficiente, indícalo claramente.
-No inventes datos.
+### 3.5 Descargar modelos en Ollama
 
-Pregunta del usuario:
-{{question}}
+Ejemplo (ajusta a los modelos que uses):
 
-Contexto recuperado:
-{{context}}
+```bash
+ollama pull qwen3
+ollama pull mxbai-embed-large
+```
+
+### 3.6 Restaurar, compilar y ejecutar
+
+Desde la raíz del repo:
+
+```bash
+dotnet restore
+dotnet build
+dotnet run --project src/SecondBrain.Web
+```
+
+### 3.7 Ejecutar pruebas
+
+```bash
+dotnet test
 ```
 
 ---
 
-## Principios del proyecto
+## 4) Estructura del proyecto
 
-- Privacidad primero.
-- IA local siempre que sea posible.
-- Código simple y mantenible.
-- Separación clara de responsabilidades.
-- Documentación como parte del producto.
-- Respuestas fundamentadas en fuentes.
-- El conocimiento debe ser reutilizable, navegable y ampliable.
+La organización sigue una separación por capas (Clean Architecture):
+
+```text
+src/
+├── SecondBrain.Web/              # UI Blazor (presentación)
+├── SecondBrain.Application/      # Casos de uso, DTOs, contratos
+├── SecondBrain.Domain/           # Entidades y reglas de negocio
+├── SecondBrain.Infrastructure/   # Persistencia, Ollama, pgvector, servicios externos
+└── SecondBrain.Shared/           # Tipos/contratos compartidos
+
+tests/
+├── SecondBrain.UnitTests/        # Pruebas unitarias
+└── SecondBrain.IntegrationTests/ # Pruebas de integración
+
+docs/
+├── architecture/                 # Decisiones de arquitectura
+├── decisions/                    # ADRs
+├── rag/                          # Documentación del pipeline RAG
+└── use-cases/                    # Casos de uso funcionales
+```
+
+### Responsabilidades por capa
+
+- **Domain**: lógica de negocio pura, sin dependencias de infraestructura.
+- **Application**: orquestación de casos de uso e interfaces.
+- **Infrastructure**: implementación técnica concreta (DB, clientes externos, embeddings, etc.).
+- **Web**: interacción con usuario y composición de UI, sin lógica de negocio pesada.
 
 ---
 
-## Estado del proyecto
+## 5) Funcionalidades principales
 
-Proyecto en fase inicial de diseño y prototipado.
+### Gestión de conocimiento
+
+- Crear, editar y eliminar notas.
+- Organizar contenido con categorías y etiquetas.
+- Crear y mantener páginas tipo wiki.
+
+### Pipeline RAG
+
+- Fragmentación de contenido en chunks.
+- Generación de embeddings con modelo local.
+- Almacenamiento y búsqueda vectorial (Top-K).
+- Construcción de contexto para prompts.
+
+### Asistente conversacional local
+
+- Respuestas basadas en contexto recuperado.
+- Referencias a fuentes usadas para justificar respuestas.
+- Comportamiento seguro ante falta de contexto: evitar invenciones.
+
+### Privacidad y control local
+
+- Prioridad por ejecución local (Ollama + PostgreSQL).
+- Minimización de exposición de conocimiento personal a terceros.
 
 ---
+
+## Estado actual
+
+Proyecto en evolución incremental: diseño, implementación y validación de un sistema RAG local mantenible para un contexto académico y profesional.
 
 ## Licencia
 
