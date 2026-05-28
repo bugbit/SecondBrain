@@ -49,22 +49,14 @@ Cuando trabajes en este repositorio, debes ayudar a:
 
 ```text
 src/
-├── SecondBrain.Web/
+├── SecondBrainApp/
 ├── SecondBrain.Application/
-├── SecondBrain.Domain/
-├── SecondBrain.Infrastructure/
-└── SecondBrain.Shared/
-
-tests/
-├── SecondBrain.UnitTests/
-└── SecondBrain.IntegrationTests/
-
-docs/
-├── architecture/
-├── decisions/
-├── rag/
-└── use-cases/
+├── SecondBrain.Common/
+├── SecondBrain.sln
+└── AGENTS.md
 ```
+
+Actualmente no existen carpetas `tests/` ni `docs/` en la raíz de este repositorio.
 
 \---
 
@@ -137,6 +129,20 @@ public sealed class SearchKnowledgeQueryHandler
 
 El proyecto debe seguir una separación por capas.
 
+Estado actual observable en `SecondBrain.sln`:
+
+* `SecondBrainApp` (UI Blazor Server).
+* `SecondBrain.Application` (servicios de aplicación y DI).
+* `SecondBrain.Common` (opciones y contratos compartidos).
+
+Actualmente no existen proyectos `SecondBrain.Domain` ni `SecondBrain.Infrastructure`; no asumas su presencia al implementar cambios.
+
+### Common
+
+Contiene contratos compartidos de configuración, por ejemplo `SecondBrain.Common/Options/OllamaOptions.cs` y `SecondBrain.Common/Options/RagOptions.cs`.
+
+No debe depender de Web ni de Application.
+
 ### Domain
 
 Contiene entidades, value objects y reglas de negocio.
@@ -153,6 +159,8 @@ No debe depender de:
 ### Application
 
 Contiene casos de uso, DTOs, contratos e interfaces.
+
+En el estado actual también centraliza registro DI y servicios de configuración (`SecondBrain.Application/Extensions/DependencyInjection/SecondBrainApplicationServiceCollectionExtensions.cs`, `SecondBrain.Application/Services/ConfigureServices.cs`, `SecondBrain.Application/Services/BeforeRunAppServicies.cs`).
 
 Puede definir interfaces como:
 
@@ -180,6 +188,8 @@ Contiene implementaciones técnicas:
 Contiene la interfaz Blazor.
 
 Debe llamar a casos de uso o servicios de aplicación, no a infraestructura directamente.
+
+En `SecondBrainApp/Program.cs`, la Web registra `OllamaOptions` y `RagOptions`, llama `AddSecondBrainApplicationServices()` y ejecuta `IBeforeRunAppServicies` antes de `app.Run()`.
 
 \---
 
@@ -315,6 +325,7 @@ tests/
 * Las pruebas unitarias no deben depender de PostgreSQL.
 * Usa dobles de prueba para servicios externos.
 * Las pruebas de integración pueden usar Docker si está justificado.
+* Estado actual: no hay proyectos de pruebas en la solución; si añades pruebas, crea proyectos en `tests/` y añádelos a `SecondBrain.sln`.
 
 \---
 
@@ -420,10 +431,10 @@ Usa configuración externa para:
 
 * URL de Ollama.
 * Modelo de chat.
-* Modelo de embeddings.
+* Modelo de embeddings (`EmbedModel`).
 * Cadena de conexión.
 * Tamaño de chunk.
-* Overlap de chunk.
+* Overlap de chunk (`ChunkOverlarp`, respetar nombre actual del contrato).
 * Valor Top-K.
 * Temperatura del modelo.
 
@@ -431,16 +442,17 @@ Ejemplo:
 
 ```json
 {
-  "Ollama": {
+  "OLLAMA": {
     "BaseUrl": "http://localhost:11434",
     "ChatModel": "qwen3",
-    "EmbeddingModel": "mxbai-embed-large"
+    "EmbedModel": "mxbai-embed-large",
+    "VisionModel": "gemma4:latest",
+    "Temperature": 0.2
   },
   "Rag": {
     "ChunkSize": 800,
-    "ChunkOverlap": 120,
-    "TopK": 5,
-    "Temperature": 0.2
+    "ChunkOverlarp": 120,
+    "TopK": 5
   }
 }
 ```
@@ -486,6 +498,15 @@ Cuando recibas una tarea grande:
 5. Añade pruebas si procede.
 6. Actualiza documentación si procede.
 7. Explica los cambios realizados.
+
+Comandos mínimos de validación en este repositorio:
+
+```powershell
+dotnet build .\SecondBrain.sln
+dotnet test .\SecondBrain.sln
+```
+
+`dotnet test` actualmente puede no ejecutar nada hasta que existan proyectos de pruebas.
 
 \---
 

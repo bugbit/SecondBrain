@@ -15,9 +15,6 @@ builder.Services.AddSecondBrainApplicationServices();
 
 var app = builder.Build();
 
-var beforeRunAppServicies = app.Services.GetRequiredService<IBeforeRunAppServicies>();
-beforeRunAppServicies.BeforeRun(app);
-
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -34,5 +31,12 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+using (var scope = app.Services.CreateScope())
+{
+    var beforeRunAppServicies = scope.ServiceProvider.GetRequiredService<IBeforeRunAppServicies>();
+
+    beforeRunAppServicies.BeforeRun(app);
+}
 
 app.Run();

@@ -1,4 +1,9 @@
 ﻿@page "/settings"
+@using System.Globalization
+@using SecondBrain.Application.Interfaces
+@using SecondBrain.Common.Options
+
+@inject IConfigureServices ConfigurationServices
 
 <PageTitle>Configuración · SecondBrain RAG</PageTitle>
 
@@ -11,17 +16,18 @@
 <section class="two-column-grid">
     <article class="panel">
         <h2>Ollama</h2>
-        <div class="config-row"><span>Base URL</span><strong>http://localhost:11434</strong></div>
-        <div class="config-row"><span>Modelo de chat</span><strong>qwen3</strong></div>
-        <div class="config-row"><span>Modelo embeddings</span><strong>mxbai-embed-large</strong></div>
-        <div class="config-row"><span>Temperatura</span><strong>0.2</strong></div>
+        <div class="config-row"><span>Base URL</span><strong>@FormatValue(Ollama.BaseUrl)</strong></div>
+        <div class="config-row"><span>Modelo de chat</span><strong>@FormatValue(Ollama.ChatModel)</strong></div>
+        <div class="config-row"><span>Modelo embeddings</span><strong>@FormatValue(Ollama.EmbedModel)</strong></div>
+        <div class="config-row"><span>Modelo visión</span><strong>@FormatValue(Ollama.VisionModel)</strong></div>
+        <div class="config-row"><span>Temperatura</span><strong>@Ollama.Temperature.ToString("0.##", CultureInfo.InvariantCulture)</strong></div>
     </article>
 
     <article class="panel">
         <h2>RAG</h2>
-        <div class="config-row"><span>Chunk size</span><strong>800</strong></div>
-        <div class="config-row"><span>Chunk overlap</span><strong>120</strong></div>
-        <div class="config-row"><span>Top-K</span><strong>5</strong></div>
+        <div class="config-row"><span>Chunk size</span><strong>@Rag.ChunkSize</strong></div>
+        <div class="config-row"><span>Chunk overlap</span><strong>@Rag.ChunkOverlarp</strong></div>
+        <div class="config-row"><span>Top-K</span><strong>@Rag.TopK</strong></div>
         <div class="config-row"><span>Vector store</span><strong>PostgreSQL + pgvector</strong></div>
     </article>
 </section>
@@ -35,3 +41,13 @@
         <li>Priorizar modelos locales antes que proveedores cloud.</li>
     </ul>
 </section>
+
+@code {
+    private OllamaOptions Ollama => ConfigurationServices.GetOllama();
+
+    private RagOptions Rag => ConfigurationServices.GetRag();
+
+    private static string FormatValue(string? value)
+        => string.IsNullOrWhiteSpace(value) ? "No configurado" : value;
+}
+

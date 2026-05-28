@@ -7,8 +7,8 @@ public static class SecondBrainApplicationServiceCollectionExtensions
 {
     public static IServiceCollection AddSecondBrainApplicationServices(this IServiceCollection services)
     {
-        services.AddScoped<IConfigureServices, ConfigureServices>();
-        services.AddScoped<IBeforeRunAppServicies, BeforeRunAppServicies>();
+        services.AddSingleton<IConfigureServices, ConfigureServices>();
+        services.AddSingleton<IBeforeRunAppServicies, BeforeRunAppServicies>();
 
         return services;
     }
