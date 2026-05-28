@@ -225,4 +225,4 @@ Proyecto en evolución incremental: diseño, implementación y validación de un
 
 ## Licencia
 
-Pendiente de definir.
+MIT License
