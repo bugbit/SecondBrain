@@ -1,7 +1,6 @@
 using SecondBrainApp.Components;
+using SecondBrain.Application.Interfaces;
 using SecondBrain.Common.Options;
-using Microsoft.Extensions.Options;
-using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,20 +11,12 @@ builder.Services.Configure<RagOptions>(builder.Configuration.GetSection(RagOptio
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+builder.Services.AddSecondBrainApplicationServices();
+
 var app = builder.Build();
 
-var ollamaOptions = app.Services.GetRequiredService<IOptions<OllamaOptions>>().Value;
-var serializedOllamaOptions = JsonSerializer.Serialize(ollamaOptions, new JsonSerializerOptions
-{
-    WriteIndented = true
-});
-var ragOptions = app.Services.GetRequiredService<IOptions<RagOptions>>().Value;
-var serializedRagOptions = JsonSerializer.Serialize(ragOptions, new JsonSerializerOptions
-{
-    WriteIndented = true
-});
-app.Logger.LogInformation("Ollama settings loaded: {OllamaOptions}", serializedOllamaOptions);
-app.Logger.LogInformation("Rag settings loaded: {RagOptions}", serializedRagOptions);
+var beforeRunAppServicies = app.Services.GetRequiredService<IBeforeRunAppServicies>();
+beforeRunAppServicies.BeforeRun(app);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

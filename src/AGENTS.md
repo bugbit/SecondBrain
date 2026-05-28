@@ -4,7 +4,7 @@ Este documento define las instrucciones de trabajo para agentes IA, asistentes d
 
 El objetivo es mantener una base de código limpia, documentada, testeable y coherente con la arquitectura del proyecto.
 
----
+\---
 
 ## Contexto del proyecto
 
@@ -12,38 +12,38 @@ El objetivo es mantener una base de código limpia, documentada, testeable y coh
 
 El sistema permite almacenar notas, documentos y páginas wiki, generar embeddings, realizar búsqueda semántica y responder preguntas usando contexto recuperado desde una base vectorial.
 
----
+\---
 
 ## Objetivo del agente
 
 Cuando trabajes en este repositorio, debes ayudar a:
 
-- Implementar funcionalidades de forma incremental.
-- Mantener una arquitectura limpia.
-- Evitar acoplamientos innecesarios.
-- Crear código C# claro, mantenible y testeable.
-- Documentar decisiones importantes.
-- Proponer pruebas cuando añadas lógica relevante.
-- Respetar las convenciones del proyecto.
-- No introducir dependencias sin justificación.
+* Implementar funcionalidades de forma incremental.
+* Mantener una arquitectura limpia.
+* Evitar acoplamientos innecesarios.
+* Crear código C# claro, mantenible y testeable.
+* Documentar decisiones importantes.
+* Proponer pruebas cuando añadas lógica relevante.
+* Respetar las convenciones del proyecto.
+* No introducir dependencias sin justificación.
 
----
+\---
 
 ## Stack técnico previsto
 
-- .NET
-- C#
-- Blazor
-- Ollama
-- PostgreSQL
-- pgvector
-- Docker
-- Markdown
-- RAG
-- Embeddings
-- Clean Architecture
+* .NET
+* C#
+* Blazor
+* Ollama
+* PostgreSQL
+* pgvector
+* Docker
+* Markdown
+* RAG
+* Embeddings
+* Clean Architecture
 
----
+\---
 
 ## Estructura esperada del repositorio
 
@@ -66,7 +66,7 @@ docs/
 └── use-cases/
 ```
 
----
+\---
 
 ## Reglas generales
 
@@ -81,7 +81,7 @@ docs/
 9. No inventes APIs inexistentes.
 10. No modifiques múltiples áreas del proyecto sin explicar el motivo.
 
----
+\---
 
 ## Estilo de código C#
 
@@ -89,41 +89,41 @@ Usa C# moderno, claro y expresivo.
 
 ### Reglas
 
-- Usa nombres descriptivos.
-- Prefiere clases pequeñas.
-- Prefiere métodos cortos.
-- Usa `async`/`await` correctamente.
-- Usa `CancellationToken` en operaciones I/O.
-- Evita lógica compleja dentro de controladores, páginas o componentes.
-- Usa interfaces solo cuando aporten desacoplamiento real.
-- Evita abstracciones artificiales.
-- Usa comentarios XML `///` solo cuando aporten valor.
+* Usa nombres descriptivos.
+* Prefiere clases pequeñas.
+* Prefiere métodos cortos.
+* Usa `async`/`await` correctamente.
+* Usa `CancellationToken` en operaciones I/O.
+* Evita lógica compleja dentro de controladores, páginas o componentes.
+* Usa interfaces solo cuando aporten desacoplamiento real.
+* Evita abstracciones artificiales.
+* Usa comentarios XML `///` solo cuando aporten valor.
 
 ### Ejemplo recomendado
 
 ```csharp
 public sealed class SearchKnowledgeQueryHandler
 {
-    private readonly IEmbeddingService _embeddingService;
-    private readonly IKnowledgeVectorRepository _repository;
+    private readonly IEmbeddingService \_embeddingService;
+    private readonly IKnowledgeVectorRepository \_repository;
 
     public SearchKnowledgeQueryHandler(
         IEmbeddingService embeddingService,
         IKnowledgeVectorRepository repository)
     {
-        _embeddingService = embeddingService;
-        _repository = repository;
+        \_embeddingService = embeddingService;
+        \_repository = repository;
     }
 
     public async Task<IReadOnlyList<SearchResultDto>> HandleAsync(
         SearchKnowledgeQuery query,
         CancellationToken cancellationToken)
     {
-        var embedding = await _embeddingService.GenerateEmbeddingAsync(
+        var embedding = await \_embeddingService.GenerateEmbeddingAsync(
             query.Text,
             cancellationToken);
 
-        return await _repository.SearchSimilarAsync(
+        return await \_repository.SearchSimilarAsync(
             embedding,
             query.TopK,
             cancellationToken);
@@ -131,7 +131,7 @@ public sealed class SearchKnowledgeQueryHandler
 }
 ```
 
----
+\---
 
 ## Arquitectura
 
@@ -143,12 +143,12 @@ Contiene entidades, value objects y reglas de negocio.
 
 No debe depender de:
 
-- Entity Framework Core.
-- Dapper.
-- Ollama.
-- Blazor.
-- PostgreSQL.
-- APIs externas.
+* Entity Framework Core.
+* Dapper.
+* Ollama.
+* Blazor.
+* PostgreSQL.
+* APIs externas.
 
 ### Application
 
@@ -156,11 +156,11 @@ Contiene casos de uso, DTOs, contratos e interfaces.
 
 Puede definir interfaces como:
 
-- `IKnowledgeRepository`
-- `IEmbeddingService`
-- `IChatCompletionService`
-- `IVectorSearchService`
-- `IDocumentChunker`
+* `IKnowledgeRepository`
+* `IEmbeddingService`
+* `IChatCompletionService`
+* `IVectorSearchService`
+* `IDocumentChunker`
 
 No debe contener detalles concretos de infraestructura.
 
@@ -168,12 +168,12 @@ No debe contener detalles concretos de infraestructura.
 
 Contiene implementaciones técnicas:
 
-- Repositorios.
-- Cliente Ollama.
-- Acceso a PostgreSQL.
-- Implementación con pgvector.
-- Lectores de documentos.
-- Servicios externos.
+* Repositorios.
+* Cliente Ollama.
+* Acceso a PostgreSQL.
+* Implementación con pgvector.
+* Lectores de documentos.
+* Servicios externos.
 
 ### Web
 
@@ -181,7 +181,7 @@ Contiene la interfaz Blazor.
 
 Debe llamar a casos de uso o servicios de aplicación, no a infraestructura directamente.
 
----
+\---
 
 ## Convenciones para RAG
 
@@ -205,19 +205,19 @@ Respuesta del LLM
 Referencias a fuentes usadas
 ```
 
----
+\---
 
 ## Reglas para embeddings
 
-- No generes embeddings dentro de componentes Blazor.
-- Centraliza la generación en un servicio de aplicación.
-- Guarda metadatos del contenido original.
-- Cada chunk debe mantener referencia a su documento o nota origen.
-- El tamaño de chunk debe ser configurable.
-- El número de resultados Top-K debe ser configurable.
-- Evita reindexar contenido si no ha cambiado.
+* No generes embeddings dentro de componentes Blazor.
+* Centraliza la generación en un servicio de aplicación.
+* Guarda metadatos del contenido original.
+* Cada chunk debe mantener referencia a su documento o nota origen.
+* El tamaño de chunk debe ser configurable.
+* El número de resultados Top-K debe ser configurable.
+* Evita reindexar contenido si no ha cambiado.
 
----
+\---
 
 ## Reglas para prompts
 
@@ -237,12 +237,12 @@ docs/prompts/
 
 Todo prompt importante debe indicar:
 
-- Rol del asistente.
-- Restricciones.
-- Formato de salida esperado.
-- Cómo actuar si falta contexto.
-- Contexto recuperado.
-- Pregunta del usuario.
+* Rol del asistente.
+* Restricciones.
+* Formato de salida esperado.
+* Cómo actuar si falta contexto.
+* Contexto recuperado.
+* Pregunta del usuario.
 
 ### Regla crítica
 
@@ -254,52 +254,52 @@ Debe responder algo equivalente a:
 No tengo información suficiente en tu base de conocimiento para responder con seguridad.
 ```
 
----
+\---
 
 ## Reglas para Blazor
 
-- Mantén los componentes pequeños.
-- Extrae lógica a servicios o casos de uso.
-- Evita lógica de negocio en `.razor`.
-- Usa view models cuando la pantalla empiece a crecer.
-- Evita llamadas directas a base de datos.
-- Evita llamadas directas a Ollama.
-- Mantén una separación clara entre UI y aplicación.
+* Mantén los componentes pequeños.
+* Extrae lógica a servicios o casos de uso.
+* Evita lógica de negocio en `.razor`.
+* Usa view models cuando la pantalla empiece a crecer.
+* Evita llamadas directas a base de datos.
+* Evita llamadas directas a Ollama.
+* Mantén una separación clara entre UI y aplicación.
 
----
+\---
 
 ## Reglas para base de datos
 
-- Las migraciones deben ser explícitas.
-- Los nombres de tablas deben ser claros.
-- Los campos vectoriales deben estar documentados.
-- Los índices vectoriales deben justificarse.
-- No borres datos sin confirmación explícita.
-- No cambies el esquema sin actualizar documentación si afecta al diseño.
+* Las migraciones deben ser explícitas.
+* Los nombres de tablas deben ser claros.
+* Los campos vectoriales deben estar documentados.
+* Los índices vectoriales deben justificarse.
+* No borres datos sin confirmación explícita.
+* No cambies el esquema sin actualizar documentación si afecta al diseño.
 
----
+\---
 
 ## Reglas para Docker
 
-- Mantén `docker-compose.yml` simple.
-- Usa volúmenes persistentes para PostgreSQL.
-- No incluyas secretos reales en el repositorio.
-- Usa `.env` para configuración sensible.
-- Documenta los comandos básicos para levantar servicios.
+* Mantén `docker-compose.yml` simple.
+* Usa volúmenes persistentes para PostgreSQL.
+* No incluyas secretos reales en el repositorio.
+* Usa `.env` para configuración sensible.
+* Documenta los comandos básicos para levantar servicios.
 
----
+\---
 
 ## Pruebas
 
 Añade pruebas cuando implementes:
 
-- Chunking.
-- Generación de prompts.
-- Normalización de texto.
-- Ranking de resultados.
-- Casos de uso de aplicación.
-- Reglas de dominio.
-- Transformaciones de datos.
+* Chunking.
+* Generación de prompts.
+* Normalización de texto.
+* Ranking de resultados.
+* Casos de uso de aplicación.
+* Reglas de dominio.
+* Transformaciones de datos.
 
 ### Estructura recomendada
 
@@ -311,12 +311,50 @@ tests/
 
 ### Convenciones
 
-- Las pruebas unitarias no deben depender de Ollama.
-- Las pruebas unitarias no deben depender de PostgreSQL.
-- Usa dobles de prueba para servicios externos.
-- Las pruebas de integración pueden usar Docker si está justificado.
+* Las pruebas unitarias no deben depender de Ollama.
+* Las pruebas unitarias no deben depender de PostgreSQL.
+* Usa dobles de prueba para servicios externos.
+* Las pruebas de integración pueden usar Docker si está justificado.
 
----
+\---
+
+
+
+
+
+
+
+\## Convenciones de C#
+
+
+
+\### Constructores primarios (C# 12)
+
+
+
+Usar constructores primarios para inyección de dependencias. Los parámetros del constructor \*\*nunca\*\* se usan directamente en los métodos — siempre se asignan a un campo `readonly` con prefijo `\_` y solo ese campo se usa en el cuerpo de la clase:
+
+
+
+```csharp
+
+public class MyService(IFoo foo) : IMyService
+
+{
+
+&#x20;   private readonly IFoo \_foo = foo;  // asignación en el inicializador
+
+
+
+&#x20;   public void DoSomething() => \_foo.Bar();  // usar \_foo, nunca foo
+
+}
+
+```
+
+
+
+
 
 ## Documentación
 
@@ -333,7 +371,7 @@ docs/decisions/0001-use-ollama.md
 docs/decisions/0002-use-postgresql-pgvector.md
 ```
 
----
+\---
 
 ## Formato para decisiones técnicas
 
@@ -359,7 +397,7 @@ Aceptada
 ...
 ```
 
----
+\---
 
 ## Seguridad y privacidad
 
@@ -367,27 +405,27 @@ Este proyecto puede almacenar conocimiento personal del usuario.
 
 Por tanto:
 
-- No registres contenido sensible en logs.
-- No envíes datos personales a servicios externos sin indicarlo.
-- Prioriza modelos locales.
-- Evita telemetría innecesaria.
-- No incluyas claves API en el repositorio.
-- No uses datos reales en pruebas si pueden contener información privada.
+* No registres contenido sensible en logs.
+* No envíes datos personales a servicios externos sin indicarlo.
+* Prioriza modelos locales.
+* Evita telemetría innecesaria.
+* No incluyas claves API en el repositorio.
+* No uses datos reales en pruebas si pueden contener información privada.
 
----
+\---
 
 ## Configuración
 
 Usa configuración externa para:
 
-- URL de Ollama.
-- Modelo de chat.
-- Modelo de embeddings.
-- Cadena de conexión.
-- Tamaño de chunk.
-- Overlap de chunk.
-- Valor Top-K.
-- Temperatura del modelo.
+* URL de Ollama.
+* Modelo de chat.
+* Modelo de embeddings.
+* Cadena de conexión.
+* Tamaño de chunk.
+* Overlap de chunk.
+* Valor Top-K.
+* Temperatura del modelo.
 
 Ejemplo:
 
@@ -407,7 +445,7 @@ Ejemplo:
 }
 ```
 
----
+\---
 
 ## Commits
 
@@ -423,19 +461,19 @@ docs: add RAG pipeline documentation
 test: add chunking service tests
 ```
 
----
+\---
 
 ## Pull Requests
 
 Cada PR debe incluir:
 
-- Qué cambia.
-- Por qué cambia.
-- Cómo se ha probado.
-- Capturas si afecta a UI.
-- Documentación actualizada si aplica.
+* Qué cambia.
+* Por qué cambia.
+* Cómo se ha probado.
+* Capturas si afecta a UI.
+* Documentación actualizada si aplica.
 
----
+\---
 
 ## Tareas recomendadas para agentes
 
@@ -449,21 +487,21 @@ Cuando recibas una tarea grande:
 6. Actualiza documentación si procede.
 7. Explica los cambios realizados.
 
----
+\---
 
 ## Restricciones importantes
 
 No hagas lo siguiente salvo petición explícita:
 
-- Reescribir toda la arquitectura.
-- Cambiar de base de datos.
-- Sustituir Ollama por un proveedor cloud.
-- Introducir frameworks pesados.
-- Añadir autenticación compleja antes de tiempo.
-- Añadir colas, microservicios o CQRS completo sin necesidad real.
-- Mezclar código experimental con código principal.
+* Reescribir toda la arquitectura.
+* Cambiar de base de datos.
+* Sustituir Ollama por un proveedor cloud.
+* Introducir frameworks pesados.
+* Añadir autenticación compleja antes de tiempo.
+* Añadir colas, microservicios o CQRS completo sin necesidad real.
+* Mezclar código experimental con código principal.
 
----
+\---
 
 ## Prioridades del proyecto
 
@@ -477,37 +515,38 @@ Orden de prioridad:
 6. Rendimiento.
 7. Experiencia de usuario.
 
----
+\---
 
 ## Definición de terminado
 
 Una tarea se considera terminada cuando:
 
-- El código compila.
-- La funcionalidad cumple el objetivo.
-- La lógica importante tiene pruebas.
-- No se han introducido dependencias innecesarias.
-- La documentación se ha actualizado si aplica.
-- La solución respeta las capas del proyecto.
-- No se han dejado secretos ni datos sensibles.
+* El código compila.
+* La funcionalidad cumple el objetivo.
+* La lógica importante tiene pruebas.
+* No se han introducido dependencias innecesarias.
+* La documentación se ha actualizado si aplica.
+* La solución respeta las capas del proyecto.
+* No se han dejado secretos ni datos sensibles.
 
----
+\---
 
 ## Notas para asistentes IA
 
 Antes de modificar código:
 
-- Revisa la estructura existente.
-- Respeta nombres y convenciones ya presentes.
-- No asumas que una carpeta existe si no la has comprobado.
-- No elimines código sin explicar por qué.
-- No ocultes limitaciones.
-- Si una decisión tiene varias opciones razonables, explica el criterio elegido.
+* Revisa la estructura existente.
+* Respeta nombres y convenciones ya presentes.
+* No asumas que una carpeta existe si no la has comprobado.
+* No elimines código sin explicar por qué.
+* No ocultes limitaciones.
+* Si una decisión tiene varias opciones razonables, explica el criterio elegido.
 
----
+\---
 
 ## Resumen
 
 Trabaja como un desarrollador senior de C#/.NET especializado en arquitectura limpia, Blazor, RAG y sistemas locales de IA.
 
 El resultado debe ser software mantenible, bien estructurado y útil para un Trabajo de Fin de Máster.
+
