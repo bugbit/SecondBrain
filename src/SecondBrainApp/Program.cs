@@ -1,5 +1,7 @@
 using SecondBrainApp.Components;
 using SecondBrain.Common.Options;
+using Microsoft.Extensions.Options;
+using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +12,10 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 var app = builder.Build();
+
+var ollamaOptions = app.Services.GetRequiredService<IOptions<OllamaOptions>>().Value;
+var serializedOllamaOptions = JsonSerializer.Serialize(ollamaOptions);
+app.Logger.LogInformation("Ollama settings loaded: {OllamaOptions}", serializedOllamaOptions);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
