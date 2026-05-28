@@ -14,7 +14,10 @@ builder.Services.AddRazorComponents()
 var app = builder.Build();
 
 var ollamaOptions = app.Services.GetRequiredService<IOptions<OllamaOptions>>().Value;
-var serializedOllamaOptions = JsonSerializer.Serialize(ollamaOptions);
+var serializedOllamaOptions = JsonSerializer.Serialize(ollamaOptions, new JsonSerializerOptions
+{
+    WriteIndented = true
+});
 app.Logger.LogInformation("Ollama settings loaded: {OllamaOptions}", serializedOllamaOptions);
 
 // Configure the HTTP request pipeline.
