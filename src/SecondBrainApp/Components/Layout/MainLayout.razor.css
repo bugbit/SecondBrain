@@ -3,15 +3,18 @@
     display: flex;
     flex-direction: column;
     background:
-        radial-gradient(circle at top left, rgba(83, 92, 255, 0.18), transparent 30rem),
-        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.14), transparent 28rem),
-        #f5f7fb;
+        radial-gradient(circle at 18% 0%, rgba(99, 102, 241, 0.16), transparent 30rem),
+        radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.12), transparent 26rem),
+        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
     color: #172033;
 }
 
 .sidebar {
-    background: #101828;
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.24), transparent 18rem),
+        linear-gradient(180deg, #0f172a 0%, #111827 52%, #0b1120 100%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
 }
 
 .main-area {
@@ -20,26 +23,62 @@
 }
 
 .topbar {
-    min-height: 4.75rem;
-    display: flex;
+    min-height: 5.25rem;
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(18rem, 34rem) auto;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
-    padding: 1rem 1.25rem;
+    padding: 1rem clamp(1rem, 3vw, 2rem);
     background: rgba(255, 255, 255, 0.82);
     border-bottom: 1px solid rgba(148, 163, 184, 0.28);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
     position: sticky;
     top: 0;
     z-index: 10;
 }
 
+.topbar-heading strong {
+    display: block;
+    color: #0f172a;
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+}
+
 .eyebrow {
     color: #64748b;
-    font-size: 0.76rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
+}
+
+.topbar-command {
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.32);
+    border-radius: 999px;
+    padding: 0.55rem 0.65rem 0.55rem 1rem;
+    background: rgba(248, 250, 252, 0.94);
+    color: #64748b;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 16px 40px rgba(15, 23, 42, 0.06);
+}
+
+.topbar-command span:first-child {
+    color: #4f46e5;
+    font-weight: 900;
+}
+
+.topbar-command kbd {
+    margin-left: auto;
+    border: 1px solid rgba(148, 163, 184, 0.36);
+    border-radius: 0.65rem;
+    background: #ffffff;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 800;
+    box-shadow: none;
 }
 
 .topbar-actions {
@@ -56,17 +95,18 @@
     align-items: center;
     gap: 0.45rem;
     border-radius: 999px;
-    padding: 0.45rem 0.75rem;
+    padding: 0.48rem 0.78rem;
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: 800;
     border: 1px solid rgba(148, 163, 184, 0.3);
     background: #ffffff;
     color: #334155;
-    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+    white-space: nowrap;
 }
 
 .privacy-pill {
-    background: #ecfdf5;
+    background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
     color: #047857;
     border-color: rgba(16, 185, 129, 0.24);
 }
@@ -80,9 +120,9 @@
 }
 
 .content {
-    width: min(1440px, 100%);
+    width: min(1480px, 100%);
     margin: 0 auto;
-    padding: 1.25rem;
+    padding: clamp(1rem, 3vw, 2.25rem);
 }
 
 #blazor-error-ui {
@@ -113,13 +153,13 @@
     top: 0.65rem;
 }
 
-@media (min-width: 860px) {
+@media (min-width: 960px) {
     .app-shell {
         flex-direction: row;
     }
 
     .sidebar {
-        width: 18rem;
+        width: 18.5rem;
         min-height: 100vh;
         position: sticky;
         top: 0;
@@ -127,16 +167,22 @@
         border-bottom: 0;
         border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
+}
 
-    .content {
-        padding: 2rem;
+@media (max-width: 1180px) {
+    .topbar {
+        grid-template-columns: 1fr auto;
+    }
+
+    .topbar-command {
+        display: none;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
     .topbar {
         align-items: flex-start;
-        flex-direction: column;
+        grid-template-columns: 1fr;
     }
 
     .topbar-actions {

@@ -2,9 +2,9 @@
 
 <PageTitle>Dashboard · SecondBrain RAG</PageTitle>
 
-<section class="hero-grid">
+<section class="hero-grid dashboard-hero">
     <div class="hero-card">
-        <div>
+        <div class="hero-content">
             <span class="eyebrow">Segundo cerebro personal</span>
             <h1>Convierte notas dispersas en una wiki viva con búsqueda semántica.</h1>
             <p>
@@ -17,21 +17,21 @@
         </div>
     </div>
 
-    <aside class="surface-card">
-        <span class="kicker">Flujo principal</span>
-        <div class="pipeline-list mt-3">
-            <div class="pipeline-step">
-                <span class="step-number">1</span>
-                <div><strong>Captura</strong><p class="muted mb-0">Notas, documentos, fragmentos técnicos e ideas.</p></div>
-            </div>
-            <div class="pipeline-step">
-                <span class="step-number">2</span>
-                <div><strong>Organización</strong><p class="muted mb-0">Categorías, etiquetas, wiki y relaciones.</p></div>
-            </div>
-            <div class="pipeline-step">
-                <span class="step-number">3</span>
-                <div><strong>RAG local</strong><p class="muted mb-0">Embeddings, Top-K, contexto y respuesta fundamentada.</p></div>
-            </div>
+    <aside class="dashboard-preview" aria-label="Vista resumida del sistema RAG">
+        <div class="preview-header">
+            <span class="kicker">Estado operativo</span>
+            <span class="badge-sb success">Local first</span>
+        </div>
+        <div class="preview-orbit" aria-hidden="true">
+            <span class="orbit-node node-primary">IA</span>
+            <span class="orbit-node node-left">Notas</span>
+            <span class="orbit-node node-right">Wiki</span>
+            <span class="orbit-node node-bottom">RAG</span>
+        </div>
+        <div class="preview-console">
+            <div><span>embedding.model</span><strong>mxbai-embed-large</strong></div>
+            <div><span>retrieval.top_k</span><strong>5 chunks</strong></div>
+            <div><span>llm.runtime</span><strong>Ollama local</strong></div>
         </div>
     </aside>
 </section>
@@ -59,4 +59,25 @@
         <h2>Asistente RAG</h2>
         <p class="muted">Vista conversacional con contexto citado, avisos de falta de información y controles de generación local.</p>
     </article>
+</section>
+
+<section class="professional-section">
+    <div>
+        <span class="kicker">Flujo principal</span>
+        <h2>Preparado para crecer sin mezclar UI, aplicación e infraestructura.</h2>
+    </div>
+    <div class="pipeline-list">
+        <div class="pipeline-step">
+            <span class="step-number">1</span>
+            <div><strong>Captura</strong><p class="muted mb-0">Notas, documentos, fragmentos técnicos e ideas.</p></div>
+        </div>
+        <div class="pipeline-step">
+            <span class="step-number">2</span>
+            <div><strong>Organización</strong><p class="muted mb-0">Categorías, etiquetas, wiki y relaciones.</p></div>
+        </div>
+        <div class="pipeline-step">
+            <span class="step-number">3</span>
+            <div><strong>RAG local</strong><p class="muted mb-0">Embeddings, Top-K, contexto y respuesta fundamentada.</p></div>
+        </div>
+    </div>
 </section>
