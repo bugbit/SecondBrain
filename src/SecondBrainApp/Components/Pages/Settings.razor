@@ -8,9 +8,8 @@
 <PageTitle>Configuración · SecondBrain RAG</PageTitle>
 
 <header class="page-header">
-    <span class="kicker">Configuración externa</span>
-    <h1>Parámetros previstos para modelos locales, chunking y recuperación.</h1>
-    <p>Vista de solo lectura para representar la configuración que más adelante alimentará servicios de aplicación e infraestructura.</p>
+    <span class="kicker">Solo lectura</span>
+    <h1>Configuración</h1>
 </header>
 
 <section class="two-column-grid">
@@ -30,16 +29,6 @@
         <div class="config-row"><span>Top-K</span><strong>@Rag.TopK</strong></div>
         <div class="config-row"><span>Vector store</span><strong>PostgreSQL + pgvector</strong></div>
     </article>
-</section>
-
-<section class="panel mt-3">
-    <h2>Principios de seguridad y privacidad</h2>
-    <ul class="check-list">
-        <li>No incluir claves API ni secretos reales en el repositorio.</li>
-        <li>Evitar telemetría innecesaria para proteger conocimiento personal.</li>
-        <li>No registrar contenido sensible de notas o conversaciones.</li>
-        <li>Priorizar modelos locales antes que proveedores cloud.</li>
-    </ul>
 </section>
 
 @code {
