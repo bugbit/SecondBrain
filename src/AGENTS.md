@@ -33,7 +33,9 @@ Cuando trabajes en este repositorio, debes ayudar a:
 
 * .NET
 * C#
+* net10.0
 * Blazor
+* Markdig
 * Ollama
 * PostgreSQL
 * pgvector
@@ -49,6 +51,7 @@ Cuando trabajes en este repositorio, debes ayudar a:
 
 ```text
 src/
+├── Docs/
 ├── SecondBrainApp/
 ├── SecondBrain.Application/
 ├── SecondBrain.Common/
@@ -56,7 +59,7 @@ src/
 └── AGENTS.md
 ```
 
-Actualmente no existen carpetas `tests/` ni `docs/` en la raíz de este repositorio.
+Actualmente existe documentación operativa en `Docs/` y la solución referencia `SecondBrain.Application.Tests` en `..\tests\SecondBrain.Application.Tests\SecondBrain.Application.Tests.csproj`.
 
 \---
 
@@ -162,6 +165,8 @@ Contiene casos de uso, DTOs, contratos e interfaces.
 
 En el estado actual también centraliza registro DI y servicios de configuración (`SecondBrain.Application/Extensions/DependencyInjection/SecondBrainApplicationServiceCollectionExtensions.cs`, `SecondBrain.Application/Services/ConfigureServices.cs`, `SecondBrain.Application/Services/BeforeRunAppServicies.cs`).
 
+Ejemplo actual de servicio de aplicación: `IMarkdownServices` / `MarkdownServices`, que usa Markdig para extraer bloques de texto (`MarkdownTextBlock`) desde Markdown.
+
 Puede definir interfaces como:
 
 * `IKnowledgeRepository`
@@ -169,6 +174,7 @@ Puede definir interfaces como:
 * `IChatCompletionService`
 * `IVectorSearchService`
 * `IDocumentChunker`
+* `IMarkdownServices`
 
 No debe contener detalles concretos de infraestructura.
 
@@ -190,6 +196,13 @@ Contiene la interfaz Blazor.
 Debe llamar a casos de uso o servicios de aplicación, no a infraestructura directamente.
 
 En `SecondBrainApp/Program.cs`, la Web registra `OllamaOptions` y `RagOptions`, llama `AddSecondBrainApplicationServices()` y ejecuta `IBeforeRunAppServicies` antes de `app.Run()`.
+
+La UI está organizada en `SecondBrainApp/Components/`:
+
+* `Routes.razor` usa `MainLayout` como layout por defecto y redirige `NotFound`.
+* `Layout/MainLayout.razor` define la shell principal con navegación lateral y topbar.
+* `Pages/` contiene las pantallas actuales: `Assistant`, `Home`, `Knowledge`, `Pipeline`, `Search`, `Settings`, `Wiki` y `NotFound`.
+* `Pages/Settings.razor` consume `IConfigureServices` para mostrar `OllamaOptions` y `RagOptions` en modo solo lectura.
 
 \---
 
@@ -286,6 +299,7 @@ No tengo información suficiente en tu base de conocimiento para responder con s
 * Los índices vectoriales deben justificarse.
 * No borres datos sin confirmación explícita.
 * No cambies el esquema sin actualizar documentación si afecta al diseño.
+* Si introduces nuevas entidades o relaciones para ingesta, mantén el patrón actual de `Documents` + `Sources` + `EmbeddingsChunks` + tablas puente de etiquetas/fuentes.
 
 \---
 
@@ -325,7 +339,7 @@ tests/
 * Las pruebas unitarias no deben depender de PostgreSQL.
 * Usa dobles de prueba para servicios externos.
 * Las pruebas de integración pueden usar Docker si está justificado.
-* Estado actual: no hay proyectos de pruebas en la solución; si añades pruebas, crea proyectos en `tests/` y añádelos a `SecondBrain.sln`.
+* Estado actual: la solución ya referencia `SecondBrain.Application.Tests` en `..\tests\SecondBrain.Application.Tests\SecondBrain.Application.Tests.csproj`; antes de añadir más pruebas, revisa ese proyecto y mantén la misma organización.
 
 \---
 
@@ -369,17 +383,26 @@ public class MyService(IFoo foo) : IMyService
 
 ## Documentación
 
-Toda decisión relevante debe documentarse en `/docs`.
+Toda decisión relevante debe documentarse en `Docs/`.
+
+Documentación existente relevante:
+
+* `Docs/Database.md`
+* `Docs/GuardarDoc.md`
+
+`Docs/GuardarDoc.md` describe el flujo actual de ingesta de `content md`: extraer URLs e imágenes, convertir recursos a Markdown, describir imágenes con IA, resumir el contenido, obtener categorías y tags, generar chunks y embeddings, y devolver un objeto con todo lo necesario para persistirlo.
+
+`Docs/Database.md` refleja el esquema actual de `Documents`, `Sources`, `Categories`, `Tags`, `DocumentsTags`, `DocumentsSouces` y `EmbeddingsChunks`, incluyendo la relación de chunks con su documento y su fuente.
 
 Ejemplos:
 
 ```text
-docs/architecture/clean-architecture.md
-docs/rag/rag-pipeline.md
-docs/rag/chunking-strategy.md
-docs/rag/vector-search.md
-docs/decisions/0001-use-ollama.md
-docs/decisions/0002-use-postgresql-pgvector.md
+Docs/architecture/clean-architecture.md
+Docs/rag/rag-pipeline.md
+Docs/rag/chunking-strategy.md
+Docs/rag/vector-search.md
+Docs/decisions/0001-use-ollama.md
+Docs/decisions/0002-use-postgresql-pgvector.md
 ```
 
 \---

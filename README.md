@@ -1,228 +1,124 @@
 # SecondBrain RAG
 
-SecondBrain RAG es una aplicación web desarrollada como Trabajo de Fin de Máster para construir un **segundo cerebro personal** usando **IA local**, **embeddings** y **RAG (Retrieval-Augmented Generation)**. Su objetivo es permitir que una persona capture conocimiento (notas, documentos, páginas wiki), lo organice y luego lo consulte mediante búsqueda semántica y chat contextual sin depender de servicios cloud externos.
+SecondBrain RAG es una aplicacion Blazor/.NET para construir un segundo cerebro personal con IA local, embeddings y RAG (Retrieval-Augmented Generation), priorizando privacidad y mantenibilidad.
 
----
+## Inicio rapido (onboarding)
 
-## 1) Descripción general
+- Levanta PostgreSQL + pgvector con Docker.
+- Descarga modelos de Ollama.
+- Ejecuta la app Blazor desde `src/SecondBrainApp`.
 
-SecondBrain RAG combina tres ideas en un único sistema:
+```powershell
+Set-Location "D:\Proyectos\oscar\SecondBrain"
+docker compose up -d
+ollama pull mxbai-embed-large
+ollama pull gemma4:latest
+Set-Location ".\src"
+dotnet restore .\SecondBrain.sln
+dotnet run --project .\SecondBrainApp\SecondBrainApp.csproj
+```
 
-- **Gestor de conocimiento personal** para almacenar y organizar información.
-- **Wiki viva** para estructurar contenido reutilizable en el tiempo.
-- **Asistente IA local con RAG** para responder preguntas usando contexto recuperado desde la base de conocimiento del usuario.
+## Que hace el proyecto
 
-### Propósito del proyecto
+- Centraliza notas, documentos y contenido wiki.
+- Convierte contenido en chunks y embeddings.
+- Realiza busqueda semantica Top-K para construir contexto.
+- Responde con asistencia local usando contexto recuperado.
 
-- Transformar información dispersa en conocimiento estructurado.
-- Mejorar la capacidad de consulta y reutilización de notas/documentación.
-- Mantener privacidad al priorizar modelos locales (Ollama).
-- Demostrar una arquitectura mantenible y testeable en .NET/Blazor.
-
-### Flujo funcional RAG (alto nivel)
+Flujo RAG (alto nivel):
 
 ```text
 Entrada del usuario
-    ↓
-Normalización de texto
-    ↓
-Generación de embedding
-    ↓
-Búsqueda vectorial Top-K
-    ↓
-Construcción de contexto
-    ↓
-Prompt final
-    ↓
-Respuesta del LLM
-    ↓
-Referencias a fuentes usadas
+    -> Normalizacion de texto
+    -> Generacion de embedding
+    -> Busqueda vectorial Top-K
+    -> Construccion de contexto
+    -> Prompt final
+    -> Respuesta del LLM
+    -> Referencias a fuentes usadas
 ```
 
----
+## Stack actual
 
-## 2) Stack tecnológico
+- .NET 10 / C#
+- Blazor Server (`src/SecondBrainApp`)
+- Ollama (chat, embeddings y vision)
+- PostgreSQL + pgvector (Docker Compose)
+- Markdig (`src/SecondBrain.Application`)
 
-Tecnologías principales del proyecto:
+## Estructura real
 
-- **.NET** (backend y capa de aplicación)
-- **C#**
-- **Blazor** (UI web)
-- **Ollama** (modelos locales de chat y embeddings)
-- **PostgreSQL**
-- **pgvector** (almacenamiento y consulta vectorial)
-- **Docker / Docker Compose** (entorno local reproducible)
-- **Markdown** (documentación y contenidos)
+```text
+src/
+├── Docs/
+├── SecondBrainApp/
+├── SecondBrain.Application/
+├── SecondBrain.Common/
+└── SecondBrain.sln
 
-Tecnologías de apoyo habituales:
-
-- Pruebas unitarias e integración en `tests/`
-- Documentación técnica y decisiones (ADR) en `docs/`
-
----
-
-## 3) Instalación y ejecución
-
-> Estas instrucciones están orientadas a una ejecución local en entorno de desarrollo.
-
-### 3.1 Prerrequisitos
-
-Asegúrate de tener instalado:
-
-- **.NET SDK** (versión compatible con la solución)
-- **Docker** y **Docker Compose**
-- **Ollama**
-- (Opcional) Cliente para PostgreSQL (psql, DBeaver, etc.)
-
-### 3.2 Clonar el repositorio
-
-```bash
-git clone <URL_DEL_REPOSITORIO>
-cd SecondBrain
+tests/
+└── SecondBrain.Application.Tests/
 ```
 
-### 3.3 Levantar infraestructura (PostgreSQL + pgvector)
+## Configuracion
 
-Si existe `docker-compose.yml` en la raíz:
+La app registra opciones desde `src/SecondBrainApp/Program.cs` usando `OllamaOptions` y `RagOptions`.
 
-```bash
-docker compose up -d
-```
-
-Ejemplo mínimo esperado para PostgreSQL + pgvector:
-
-```yaml
-services:
-  postgres:
-    image: pgvector/pgvector:pg17
-    container_name: secondbrain-postgres
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: secondbrain
-    ports:
-      - "5432:5432"
-    volumes:
-      - secondbrain_pgdata:/var/lib/postgresql/data
-
-volumes:
-  secondbrain_pgdata:
-```
-
-### 3.4 Configuración de la aplicación
-
-Configura los valores necesarios (por ejemplo en `appsettings.json`, `appsettings.Development.json` o variables de entorno):
+Ejemplo de `src/SecondBrainApp/appsettings.json`:
 
 ```json
 {
-  "Ollama": {
+  "DefaultConnection": "Host=localhost;Port=54320;Database=secondbrain;Username=postgres;Password=postgres",
+  "OLLAMA": {
     "BaseUrl": "http://localhost:11434",
-    "ChatModel": "qwen3",
-    "EmbeddingModel": "mxbai-embed-large"
+    "EmbedModel": "mxbai-embed-large",
+    "ChatModel": "gemma4:latest",
+    "VisionModel": "gemma4:latest",
+    "Temperature": 0.2
   },
   "Rag": {
     "ChunkSize": 800,
-    "ChunkOverlap": 120,
-    "TopK": 5,
-    "Temperature": 0.2
-  },
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5432;Database=secondbrain;Username=postgres;Password=postgres"
+    "ChunkOverlarp": 120,
+    "TopK": 5
   }
 }
 ```
 
-### 3.5 Descargar modelos en Ollama
+> Nota: `ChunkOverlarp` mantiene el nombre actual del contrato.
 
-Ejemplo (ajusta a los modelos que uses):
+## Comandos utiles
 
-```bash
-ollama pull qwen3
-ollama pull mxbai-embed-large
+Build:
+
+```powershell
+Set-Location "D:\Proyectos\oscar\SecondBrain\src"
+dotnet build .\SecondBrain.sln
 ```
 
-### 3.6 Restaurar, compilar y ejecutar
+Tests:
 
-Desde la raíz del repo:
-
-```bash
-dotnet restore
-dotnet build
-dotnet run --project src/SecondBrain.Web
+```powershell
+Set-Location "D:\Proyectos\oscar\SecondBrain\src"
+dotnet test .\SecondBrain.sln
 ```
 
-### 3.7 Ejecutar pruebas
+## Troubleshooting rapido
 
-```bash
-dotnet test
-```
+- Si `dotnet build` falla con `MSB3021/MSB3027` por DLL en uso, cierra procesos que tengan bloqueado `SecondBrain.Application.dll` (por ejemplo otra sesion de PowerShell o `dotnet watch`) y vuelve a compilar.
+- Si la app no conecta a base de datos, revisa `DefaultConnection` y que Docker exponga `54320` como en `docker-compose.yml`.
+- Si falla la parte de IA, verifica que Ollama este levantado y que los modelos configurados en `OLLAMA` existan localmente.
 
----
+## Documentacion relacionada
 
-## 4) Estructura del proyecto
+- `AGENTS.md`
+- `src/AGENTS.md`
+- `src/Docs/Database.md`
+- `src/Docs/GuardarDoc.md`
 
-La organización sigue una separación por capas (Clean Architecture):
+## Estado
 
-```text
-src/
-├── SecondBrain.Web/              # UI Blazor (presentación)
-├── SecondBrain.Application/      # Casos de uso, DTOs, contratos
-├── SecondBrain.Domain/           # Entidades y reglas de negocio
-├── SecondBrain.Infrastructure/   # Persistencia, Ollama, pgvector, servicios externos
-└── SecondBrain.Shared/           # Tipos/contratos compartidos
-
-tests/
-├── SecondBrain.UnitTests/        # Pruebas unitarias
-└── SecondBrain.IntegrationTests/ # Pruebas de integración
-
-docs/
-├── architecture/                 # Decisiones de arquitectura
-├── decisions/                    # ADRs
-├── rag/                          # Documentación del pipeline RAG
-└── use-cases/                    # Casos de uso funcionales
-```
-
-### Responsabilidades por capa
-
-- **Domain**: lógica de negocio pura, sin dependencias de infraestructura.
-- **Application**: orquestación de casos de uso e interfaces.
-- **Infrastructure**: implementación técnica concreta (DB, clientes externos, embeddings, etc.).
-- **Web**: interacción con usuario y composición de UI, sin lógica de negocio pesada.
-
----
-
-## 5) Funcionalidades principales
-
-### Gestión de conocimiento
-
-- Crear, editar y eliminar notas.
-- Organizar contenido con categorías y etiquetas.
-- Crear y mantener páginas tipo wiki.
-
-### Pipeline RAG
-
-- Fragmentación de contenido en chunks.
-- Generación de embeddings con modelo local.
-- Almacenamiento y búsqueda vectorial (Top-K).
-- Construcción de contexto para prompts.
-
-### Asistente conversacional local
-
-- Respuestas basadas en contexto recuperado.
-- Referencias a fuentes usadas para justificar respuestas.
-- Comportamiento seguro ante falta de contexto: evitar invenciones.
-
-### Privacidad y control local
-
-- Prioridad por ejecución local (Ollama + PostgreSQL).
-- Minimización de exposición de conocimiento personal a terceros.
-
----
-
-## Estado actual
-
-Proyecto en evolución incremental: diseño, implementación y validación de un sistema RAG local mantenible para un contexto académico y profesional.
+Proyecto en evolucion incremental como TFM, con foco en correctitud, simplicidad y privacidad.
 
 ## Licencia
 
-MIT License
+MIT

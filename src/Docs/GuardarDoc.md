@@ -1,9 +1,10 @@
 * Source: content md
 
 1. Analizar el documento, extraer su contenido, urls, imagenes.  
-   a. Descargar las urls y pasarla a markdown  
-   b. Descargar las imagenes y describirlas usando la ia
-   c. Coger los textos del markdown
+   a. Obtener todas las urls del documento
+   b. Descargar las urls y pasarla a markdown  
+   c. Descargar las imagenes y describirlas usando la ia
+   d. Coger los textos del markdown
 2. Coger todo el contenido textual y resumirlo
 3. De este resumen, extraer las categorias y tags usando la ia
 4. Hacer los chunks del contenido textual y sus embeddings
