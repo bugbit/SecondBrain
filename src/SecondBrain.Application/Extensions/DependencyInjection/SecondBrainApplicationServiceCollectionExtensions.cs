@@ -9,6 +9,7 @@ public static class SecondBrainApplicationServiceCollectionExtensions
     {
         services.AddSingleton<IConfigureServices, ConfigureServices>();
         services.AddSingleton<IBeforeRunAppServicies, BeforeRunAppServicies>();
+        services.AddSingleton<IMarkdownServices, MarkdownServices>();
 
         return services;
     }

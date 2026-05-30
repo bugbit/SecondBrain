@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SecondBrain.Common", "Secon
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SecondBrain.Application", "SecondBrain.Application\SecondBrain.Application.csproj", "{0B23C3D1-1107-45D8-A4E4-4F33A279FCF5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SecondBrain.Application.Tests", "..\tests\SecondBrain.Application.Tests\SecondBrain.Application.Tests.csproj", "{F9DD9B62-6C2A-4DE0-B3D2-3786797C0A85}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{0B23C3D1-1107-45D8-A4E4-4F33A279FCF5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0B23C3D1-1107-45D8-A4E4-4F33A279FCF5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0B23C3D1-1107-45D8-A4E4-4F33A279FCF5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9DD9B62-6C2A-4DE0-B3D2-3786797C0A85}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9DD9B62-6C2A-4DE0-B3D2-3786797C0A85}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9DD9B62-6C2A-4DE0-B3D2-3786797C0A85}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9DD9B62-6C2A-4DE0-B3D2-3786797C0A85}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
