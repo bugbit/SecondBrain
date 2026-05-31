@@ -8,11 +8,15 @@ erDiagram
     Categories {
         int idCategory PK
         string name
+        bit isInDocuments "indica si la categoría se puede usar en documentos o solo en wikis"
+        bit isInWikis "indica si la categoría se puede usar en wikis o solo en documentos"
     }
 
     Tags {
         int idTag PK
         string name
+        bit isInDocuments "indica si la categoría se puede usar en documentos o solo en wikis"
+        bit isInWikis "indica si la categoría se puede usar en wikis o solo en documentos"
     }
 
     Sources {
@@ -32,6 +36,12 @@ erDiagram
         datetime createdAt
         datetime updatedAt
     }
+    
+    Wikis {
+        int idWiki PK
+        int idDocument FK
+        string name
+    }
 
     DocumentsTags {
         int idDocument PK, FK
@@ -46,6 +56,7 @@ erDiagram
     EmbeddingsChunks {
         int idEmbedding PK
         int idDocument FK
+        int idWiki FK
         int idSource FK
         vector(1024) embedding
     }
